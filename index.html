@@ -1049,7 +1049,7 @@ document.getElementById("order-form").addEventListener("submit", function(e) {
     const deliveryCost = deliveryInfo.fee;
     const total = subtotal + deliveryCost;
 
-    let emailBody = itemsText + "\n\n";
+    llet emailBody= itemsText + "\n\n";
     if (deliveryInfo.isDelivery) {
         emailBody += "אזור משלוח: " + deliveryInfo.label + " (" + deliveryCost + " ₪)\n";
         emailBody += "כתובת משלוח: " + address + "\n";
@@ -1071,11 +1071,7 @@ document.getElementById("order-form").addEventListener("submit", function(e) {
         },
         body: JSON.stringify({
             _subject: "משלוח - " + name + " (" + total + " ₪)",
-        הזמנה: emailBody
-
-            const bonPayload = encodeURIComponent(emailBody);
-    const printUrl = "https://github.io" + bonPayload;
-    emailBody += "\n\n🖨️ קישור להדפסת בון למטבח (80 מ״מ):\n" + printUrl;
+            הזמנה: emailBody
         })
     })
     .then(function(response) {
